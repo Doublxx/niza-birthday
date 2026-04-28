@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Niza 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Suwannaphum:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="hero" id="hero">
+        <div class="glass-container">
+            <h1>រីករាយថ្ងៃកំណើត Niza ក្មេងតូច🎉🎂🎈
+</h1>
+            <p>ឥលូវនេះអូនឯងកំពុងតែនៅក្នុងពិភពនៃកាដូរបស់បង ចឹងសូមអូនមើលទៅប៊ូតុងខាងក្រោម</p>
+            <button class="btn-primary" onclick="scrollToActivities()">ចុចប៊ូតុងដើម្បីប៉ងប្រាថ្នា🙏🎂</button>
+        </div>
+    </header>
+
+    <main id="activities-container">
+        
+        <section class="activity-section" id="activity-1">
+            <h2>1. ផ្លុំទៀនប្រាថ្នា</h2>
+            <div class="activity-content" id="candle-container">
+                                <div class="candle-wrapper" id="birthday-candle">
+                    <div class="candle-flame" id="flame"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <p class="instruction-text" id="candle-instruction">អូនត្រូវប៉ះ (Tap) លើអណ្តាតភ្លើងដើម្បីផ្លំទៀន ក្រោយពីផ្សងហើយ
+</p>
+            </div>
+        </section>
+
+        <section class="activity-section" id="activity-2">
+            <h2>2. កាដូទឹកចិត្ត100%ទឹកលុយ🤣0%</h2>
+            <div class="activity-content">
+                                <div class="gift-box-container" id="surprise-gift">
+                    <div class="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body">
+                            <div class="gift-ribbon"></div>
+                        </div>
+                        <div class="gift-content">
+                            <img src="gift_image.png" alt="រូបភាព Niza" class="gift-photo">
+                            <h3 style="color: var(--accent-color);">អាហ្នឹងជាកាដូពិសេសម៉ងហាអូន💖</h3>
+                        </div>
+                    </div>
+                </div>
+                <p class="instruction-text" id="gift-instruction">ប៉ះប្រអប់កាដូដើម្បីបើក 🎁</p>
+            </div>
+        </section>
+        
+        <section class="activity-section" id="activity-3">
+            <h2>3.  Memory អនុស្សាវរីយ៍</h2>
+            <div class="activity-content gallery-container">
+                <div class="masonry-gallery">
+                    <div class="gallery-item">
+                        <img src="Memory 1_image.jpg" alt="Memory 1">
+                        <div class="gallery-overlay">
+                            <p>ដូចជាពេលទៅភ្នំពេញ? តាំងពីយើងនៅតូច💕</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="Memory 2_image.jpg" alt="Memory 2">
+                        <div class="gallery-overlay">
+                            <p>ស្នាមញញឹមដ៏ស្រស់ស្អាតបំផុតរបស់អូន 😊</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="Memory 3_image.jpg" alt="Memory 3">
+                        <div class="gallery-overlay">
+                            <p>គ្រប់ពេលមានអូន គឺពេលដ៏មានន័យ 🌸</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="memory 4_image.jpg" alt="Memory 4">
+                        <div class="gallery-overlay">
+                            <p>ពេលស្រម៉ៃទៅពេលហ្នឹង មានអារម្មណ៍ល្អខ្លាំង រស់នៅជាមួយភាពជឿជាក់🤝</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction-text">សូមប៉ះ (Tap) លើរូបភាពនីមួយៗដើម្បីមើលសារសម្ងាត់ 💌</p>
+        </section>
+
+        <section class="activity-section" id="activity-4">
+            <h2>4. ពេលវេលានៃក្តីស្រឡាញ់ ⏳💖</h2>
+            <div class="activity-content">
+                <p style="margin-bottom: 25px; color: var(--text-color);">រយៈពេលដែលបេះដូងយើងលោតជាចង្វាក់តែមួយ...</p>
+                <div class="counter-container" id="love-timer">
+                    <div class="time-box">
+                        <span id="c-years">0</span>
+                        <p>ឆ្នាំ</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="c-months">0</span>
+                        <p>ខែ</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="c-days">0</span>
+                        <p>ថ្ងៃ</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="c-hours">0</span>
+                        <p>ម៉ោង</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="c-minutes">0</span>
+                        <p>នាទី</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="c-seconds">0</span>
+                        <p>វិនាទី</p>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction-text">រាល់វិនាទីដែលកន្លងផុតទៅ ក្តីស្រឡាញ់បងមានកាន់តែច្រើន 🥰</p>
+        </section>
+        
+        <section class="activity-section" id="activity-5">
+            <h2>5. ចម្រៀងរបស់យើង2អ្នក 🎶</h2>
+            <div class="activity-content audio-player-container">
+                <div class="vinyl-record" id="vinyl">
+                    <div class="vinyl-label"></div>
+                    <div class="vinyl-hole"></div>
+                </div>
+                
+                <div class="song-info">
+                    <h3>I Just Wanna Dance</h3>
+                    <p>Doublex ft Niza (បទដែលអូនចូលចិត្ត)</p>
+                </div>
+
+                <audio id="romantic-audio" loop>
+                    <source src="3.ijustwannadancefinalmaster.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="player-controls">
+                    <button id="play-pause-btn" class="btn-primary">▶ ចាក់ចម្រៀង</button>
+                </div>
+            </div>
+            <p class="instruction-text">បើកសំឡេងឱ្យឮៗ ហើយស្តាប់ជាមួយគ្នា okay ? 🎧</p>
+        </section>
+
+        <section class="activity-section" id="activity-6">
+            <h2>6. ពាក្យជូនពរ 💖</h2>
+            <div class="activity-content">
+                <div class="scratch-container" id="scratch-container">
+                    <div class="hidden-content">
+                        <h3>សូមអោយរាល់អ្វីដែលអូនប៉ងប្រថ្នាបានសម្រេច! 🥰</h3>
+                        <p>រាល់កិច្ចការតូចធំជាពិសេសរឿងមុខរបរដែលអូនចង់ធ្វើសូមអោយវាជោគជ័យ ចេញលិទ្ធផល!</p>
+                    </div>
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+            </div>
+            <p class="instruction-text">យកដៃកោសលើប្រអប់ខាងលើ ដើម្បអានសារជូនពរ</p>
+        </section>
+        
+                <section class="activity-section" id="activity-7">
+            <h2>7. មន្តអាគមពេលខឹង 🌸</h2>
+            <div class="activity-content">
+                <p style="margin-bottom: 20px;">ចុចប៊ូតុងខាងក្រោម ដើម្បីមើលវេទមន្ត យុតសិល្ប៍បង😂🥰!</p>
+                <button id="magic-btn" class="btn-primary">✨ បង្កើតមន្តអាគម ✨</button>
+            </div>
+            <p class="instruction-text">ឃើញអត់ពេលអូនឃើញវាហើយអូនហ្នឹងធូរ🥰</p>
+        </section>
+        
+                <section class="activity-section" id="activity-8">
+            <h2>8. ពាក្យក្នុងចិត្ត💌</h2>
+            <div class="activity-content envelope-container" id="love-envelope">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="letter">
+                        <h3>អគុណណាស់អូន🙏❤️,</h3>
+                        <p>យ៉ាងណាក៏បងរស់នៅជាមួយមនុស្សល្អ អគុណដែលអូនកើតមកជា Niza អូនយល់ពីចិត្តបងច្រើនស្រលាញ់បងនិងអាចទុកចិត្តបាន។
+                        ត្រឹមពេលនេះបងមិនខ្វល់រឿងអាក្រក់អីទេអោយតែអូនបានធ្វើអីដែលអូនស្រលាញ់រស់នៅបានសប្បាយចិត្តបងអស់ចិត្តហើយ។</p>
+                        <p></p>
+                        <p class="signature">From, DoubleX💖</p>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction-text">សូមប៉ះលើស្រោមសំបុត្រដើម្បីបើកអាន ✉️</p>
+        </section>
+        
+                <section class="activity-section" id="activity-9">
+            <h2>9. កាដូប័ណ្ណសន្យា (Love Vouchers) 🎫</h2>
+            <div class="activity-content">
+                <p style="margin-bottom: 25px;">អូនប្រើប័ណ្ណហ្នឹងពេលណាក៏បានដែរ!បងនិយាយមែនអត់បោកទេគ្រាន់ឡប់តិច 😁</p>
+                <div class="voucher-container">
+                    
+                    <div class="voucher-card">
+                        <div class="voucher-info">
+                            <h3>ជូនទៅញុំអីម្តង🍜</h3>
+                            <p>អូនឯងចង់ទៅកន្លែងមនុស្សច្រើនប៉ុនណាក៏បងទៅដែរ</p>
+                        </div>
+                        <button class="claim-btn">ប្រើប័ណ្ណនេះ</button>
+                    </div>
+                    
+                    <div class="voucher-card">
+                        <div class="voucher-info">
+                            <h3>ច្រៀងអោយអូនស្តាប់</h3>
+                            <p>ធានាថាសប្បាយ 15នាទីច្រៀងបែកផ្សែង!</p>
+                        </div>
+                        <button class="claim-btn">ប្រើប័ណ្ណនេះ</button>
+                    </div>
+                    
+                    <div class="voucher-card">
+                        <div class="voucher-info">
+                            <h3>មិនខឹង ១ ថ្ងៃពេញ 🤐</h3>
+                            <p>អូនចង់រករឿងយ៉ាងម៉េចក៏បាន ព្រោះបងព្រមចុះចាញ់!</p>
+                        </div>
+                        <button class="claim-btn">ប្រើប័ណ្ណនេះ</button>
+                    </div>
+
+                </div>
+            </div>
+            <p class="instruction-text">ចុច "ប្រើប័ណ្ណនេះ" ហើយ Screenshot ផ្ញើមកបងដើម្បីទូទាត់! 😂📸</p>
+        </section>
+
+                <section class="activity-section" id="activity-10">
+            <h2>10. ពាក្យពេចន៍ពីបេះដូង 📖</h2>
+            <div class="activity-content typing-container">
+                <div class="typing-paper">
+                    <span id="typing-text"></span><span class="cursor">|</span>
+                </div>
+                <button id="start-typing-btn" class="btn-primary">អានសារចុងក្រោយ 💌</button>
+            </div>
+            <p class="instruction-text">ចុចប៊ូតុងខាងលើហ្នឹងទៅអូន សារហ្នឹងវាបើកហើយ</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with Heart by Double x (Sok)💖</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

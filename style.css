@@ -1,0 +1,771 @@
+/* កំណត់ប្រព័ន្ធពណ៌គោល (Design System Variables) */
+:root {
+    --bg-color: #FAF8F5; /* Warm Cream / Champagne */
+    --primary-color: #F4C2C2; /* Soft Rose */
+    --accent-color: #800020; /* Deep Burgundy / Pink Red */
+    --text-color: #333333; /* Dark Charcoal */
+    
+    /* កំណត់ Font */
+    --font-heading: 'Playfair Display', 'Suwannaphum', serif;
+    --font-body: 'Montserrat', 'Suwannaphum', sans-serif;
+}
+
+/* Reset ទម្រង់ដើម */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* ធ្វើឱ្យការអូសចុះក្រោមមានភាពទន់ភ្លន់ */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+/* ការរចនា Hero Section (ទំព័រស្វាគមន៍) */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--primary-color) 100%);
+    text-align: center;
+    padding: 20px;
+}
+
+/* បច្ចេកទេសកញ្ចក់ព្រាល (Glassmorphism Effect) */
+.glass-container {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    max-width: 600px;
+    box-shadow: 0 8px 32px rgba(128, 0, 32, 0.08);
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+}
+
+/* ការរចនាប៊ូតុងចុច */
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(128, 0, 32, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background-color: #600018; /* ក្រហមក្រម៉ៅជាងមុនពេលយក Mouse ដាក់ពីលើ */
+}
+
+/* ការរចនា Section នៃសកម្មភាពនីមួយៗ */
+.activity-section {
+    min-height: 80vh;
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px dashed var(--primary-color);
+}
+
+.activity-content {
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    border-radius: 15px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(244, 194, 194, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.activity-content:hover {
+    transform: translateY(-5px);
+}
+
+.placeholder-text {
+    color: #999;
+    font-style: italic;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+/* =========================================
+   Activity 1: Virtual Candle Styles
+   ========================================= */
+.candle-wrapper {
+    position: relative;
+    width: 100px;
+    height: 150px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+
+/* តួទៀន */
+.candle-body {
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 100px;
+    background: linear-gradient(to right, #f4e4c1, #fff5e1, #f4e4c1);
+    border-radius: 5px 5px 10px 10px;
+    box-shadow: inset 0 -10px 10px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* ប្រឆេះទៀន */
+.candle-wick {
+    position: absolute;
+    bottom: 100px;
+    left: 48%;
+    width: 4%;
+    height: 15px;
+    background: #333;
+    border-radius: 2px;
+}
+
+/* អណ្តាតភ្លើង */
+.candle-flame {
+    position: absolute;
+    bottom: 110px;
+    left: 35%;
+    width: 30%;
+    height: 40px;
+    background: radial-gradient(ellipse at bottom, #ffeb3b 10%, #ff9800 40%, rgba(255, 87, 34, 0.8) 80%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 20px #ff9800, 0 0 40px #ffeb3b;
+    animation: flicker 0.5s infinite alternate;
+    transition: all 0.3s ease;
+}
+
+/* ចលនាភ្លើងឆេះរវិចៗ */
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+    100% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+}
+
+/* ពេលដែលទៀនរលត់ (នឹងត្រូវបញ្ជាដោយ JavaScript) */
+.candle-wrapper.blown-out .candle-flame {
+    opacity: 0;
+    transform: scale(0);
+    animation: none;
+}
+
+.instruction-text {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    transition: all 0.5s ease;
+}
+/* =========================================
+   Activity 2: Surprise Gift Box Styles
+   ========================================= */
+.gift-box-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+
+.gift-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* ចលនាញ័រប្រអប់ */
+.gift-box.shake {
+    animation: shakeBox 0.4s ease-in-out;
+}
+
+@keyframes shakeBox {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* តួប្រអប់ និង ខ្សែបូរ */
+.gift-body {
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    width: 80%;
+    height: 60%;
+    background-color: var(--accent-color);
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+.gift-ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 100%;
+    background-color: #FFD700; /* ខ្សែបូរពណ៌មាស */
+}
+
+/* គម្របប្រអប់ */
+.gift-lid {
+    position: absolute;
+    top: 25%;
+    left: 5%;
+    width: 90%;
+    height: 15%;
+    background-color: var(--accent-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 3;
+    transition: all 0.6s ease;
+}
+
+.gift-lid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 100%;
+    background-color: #FFD700;
+}
+
+/* ខ្លឹមសារលាក់ក្នុងប្រអប់ (រូបភាព) */
+.gift-content {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    text-align: center;
+    z-index: 1;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 160px;
+}
+
+.gift-photo {
+    width: 100%;
+    border-radius: 10px;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ពេលប្រអប់បើក (គ្រប់គ្រងដោយ JS) */
+.gift-box-container.open .gift-lid {
+    transform: translateY(-80px) rotate(-15deg);
+    opacity: 0;
+}
+
+.gift-box-container.open .gift-content {
+    transform: translateX(-50%) translateY(-120px) scale(1);
+    z-index: 4;
+}
+/* =========================================
+   Activity 3: Interactive Gallery Styles
+   ========================================= */
+.gallery-container {
+    background: transparent; /* ដកផ្ទៃសចេញ ដើម្បីឱ្យរូបលេចធ្លោ */
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+
+/* ការរៀបចំទម្រង់ Masonry (២ ជួរសម្រាប់ទូរស័ព្ទ/iPad) */
+.masonry-gallery {
+    column-count: 2;
+    column-gap: 15px;
+    width: 100%;
+}
+
+.gallery-item {
+    position: relative;
+    margin-bottom: 15px;
+    break-inside: avoid; /* ការពារកុំឱ្យរូបភាពដាច់ជាពីរជួរ */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+
+/* ផ្ទៃស្រមោល និងអក្សរដែលលាក់ពីលើរូបភាព */
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, var(--accent-color), transparent);
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    transition: 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+/* ពេលយក Mouse ដាក់ ឬយកដៃប៉ះ (Tap) */
+.gallery-item.active-tap .gallery-overlay,
+.gallery-item:hover .gallery-overlay {
+    height: 100%; /* លាតផ្ទៃស្រមោលឱ្យពេញរូប */
+}
+
+.gallery-item.active-tap img,
+.gallery-item:hover img {
+    transform: scale(1.1); /* ព្រីករូបភាពបន្តិច */
+}
+
+.gallery-overlay p {
+    color: white;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s 0.2s ease; /* ពន្យារពេលអក្សរចេញបន្តិច */
+    padding: 0 15px;
+}
+
+.gallery-item.active-tap .gallery-overlay p,
+.gallery-item:hover .gallery-overlay p {
+    opacity: 1; /* បង្ហាញអក្សរ */
+}
+/* =========================================
+   Activity 4: Love Counter Styles
+   ========================================= */
+.counter-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.time-box {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #fff9f9 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 5px 15px rgba(128, 0, 32, 0.1);
+    border-radius: 12px;
+    padding: 15px 10px;
+    min-width: 85px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-5px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 2.2rem;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.time-box p {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* =========================================
+   Activity 5: Romantic Playlist Styles
+   ========================================= */
+.audio-player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* ការរចនាថាសចម្រៀង (Vinyl Record) ដោយប្រើ CSS សុទ្ធ */
+.vinyl-record {
+    width: 160px;
+    height: 160px;
+    background: #111;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 0 0 4px #222;
+    /* បង្កើតស្នាមឆ្នូតៗនៅលើថាសចម្រៀង */
+    background-image: repeating-radial-gradient(#111, #111 4px, #1a1a1a 5px, #111 6px);
+    transition: transform 0.3s ease;
+}
+
+/* ឡូហ្គោ ឬក្រដាសបិទកណ្តាលថាស */
+.vinyl-label {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #eaddd7;
+}
+
+/* ប្រហោងកណ្តាលថាសចម្រៀង */
+.vinyl-hole {
+    width: 12px;
+    height: 12px;
+    background: white; /* ពណ៌ផ្ទៃខាងក្រោយកាត */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* ចលនាវិលជុំវិញ (Animation) */
+.vinyl-record.spinning {
+    animation: spinVinyl 3s linear infinite;
+}
+
+@keyframes spinVinyl {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* អក្សរឈ្មោះបទចម្រៀង */
+.song-info h3 {
+    margin-bottom: 5px;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.song-info p {
+    color: var(--text-color);
+    font-style: italic;
+}
+/* =========================================
+   Activity 6: Scratch-to-Reveal Styles
+   ========================================= */
+.scratch-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px; /* ទំហំប្រអប់សារ */
+    height: 180px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border: 3px solid var(--primary-color);
+    background-color: white; /* ពណ៌ផ្ទៃក្រោយពេលកោសអស់ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none; /* ការពារកុំឱ្យពេលកោសទៅ ច្រឡំ Select ជាប់អក្សរ */
+}
+
+/* រចនាបថអក្សរដែលលាក់ទុក */
+.hidden-content {
+    padding: 20px;
+    text-align: center;
+    z-index: 1;
+}
+
+.hidden-content h3 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.hidden-content p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* ផ្ទៃកោសខាងលើ */
+#scratch-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2; /* នៅពីលើអក្សរ */
+}
+/* =========================================
+   Activity 7: Falling Elements Styles
+   ========================================= */
+.falling-element {
+    position: fixed; /* ឱ្យវាធ្លាក់ពេញអេក្រង់ទោះកំពុង Scroll ក៏ដោយ */
+    top: -50px;
+    z-index: 9999; /* ឱ្យវានៅពីលើគេបង្អស់ */
+    pointer-events: none; /* កុំឱ្យវាប៉ះពាល់ដល់ការចុចរបស់ផ្សេងទៀត */
+    animation: fall linear forwards;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+}
+
+/* ចលនាធ្លាក់ពីលើចុះក្រោម និងវិលតិចៗ */
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+/* =========================================
+   Activity 8: Digital Love Letter Styles
+   ========================================= */
+.envelope-container {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    margin: 60px auto 40px auto;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 15px 30px rgba(128, 0, 32, 0.2);
+}
+
+/* ហោប៉ៅស្រោមសំបុត្រខាងមុខ (កាត់ជារាងត្រីកោណ) */
+.envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e6b3b3; /* ពណ៌រាងចាស់ជាងតួបន្តិចដើម្បីឃើញស្រមោល */
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 10px 10px;
+    z-index: 3;
+}
+
+/* គម្របស្រោមសំបុត្រខាងលើ */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-color);
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    transform-origin: top;
+    transition: transform 0.5s ease, z-index 0.2s;
+    z-index: 4;
+}
+
+/* ក្រដាសសំបុត្រខាងក្នុង */
+.letter {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 95%;
+    background-color: #fff9f9;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease 0.3s; /* ពន្យារពេលរង់ចាំគម្របបើកសិន ទើបសំបុត្រងើបឡើង */
+    z-index: 2;
+    text-align: left;
+    border: 1px solid #fce8e8;
+    border-radius: 5px;
+}
+
+.letter h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.letter p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.letter .signature {
+    text-align: right;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--accent-color);
+    margin-top: 20px;
+}
+
+/* ចលនាពេលចុចបើក (គ្រប់គ្រងដោយ JS) */
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1; /* ទម្លាក់គម្របទៅក្រោយសំបុត្រវិញ */
+}
+
+.envelope-container.open .letter {
+    transform: translateY(-140px); /* រុញសំបុត្រឡើងលើឱ្យផុតពីស្រោម */
+    z-index: 5; /* ទាញសំបុត្រមកមុខគេ */
+}
+/* =========================================
+   Activity 9: Voucher Collection Styles
+   ========================================= */
+.voucher-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* រចនាប័ណ្ណឱ្យដូចសំបុត្រកាត់ដាច់ (Dashed border) */
+.voucher-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #fff9f9, #fce8e8);
+    border: 2px dashed var(--primary-color);
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.voucher-card:hover {
+    transform: translateY(-3px);
+}
+
+.voucher-info {
+    text-align: left;
+    flex: 1;
+}
+
+.voucher-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--accent-color);
+}
+
+.voucher-info p {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.claim-btn {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-left: 15px;
+}
+
+.claim-btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* ពេលប័ណ្ណត្រូវបានប្រើហើយ វានឹងប្រែពណ៌ប្រផេះ និងលែងឱ្យចុចបាន */
+.voucher-card.claimed {
+    opacity: 0.6;
+    background: #f0f0f0;
+    border-color: #ccc;
+    pointer-events: none; 
+}
+
+.voucher-card.claimed .claim-btn {
+    background-color: #ccc;
+    color: #666;
+}
+/* =========================================
+   Activity 10: Typing Story Styles
+   ========================================= */
+.typing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ផ្ទៃក្រដាសសរសេរសារ */
+.typing-paper {
+    width: 100%;
+    max-width: 600px;
+    min-height: 180px;
+    background-color: #fff9f9;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    border: 1px solid #fce8e8;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+/* ចលនាសញ្ញាឈរភ្លឹបភ្លែតៗ (Blinking Cursor) */
+.cursor {
+    font-weight: bold;
+    color: var(--accent-color);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
